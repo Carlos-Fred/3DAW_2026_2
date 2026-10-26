@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Seguro Saúde</title>
+</head>
+<body>
+
+    <h1>Seguro Saúde</h1>
+
+    <form>
+        Nome:
+        <input type="text" id="nome">
+        <br><br>
+
+        Faixa etária:
+        <br>
+
+        <input type="radio" name="faixa" value="200">
+        20 anos ou menos
+        <br>
+
+        <input type="radio" name="faixa" value="300">
+        21 a 30 anos
+        <br>
+
+        <input type="radio" name="faixa" value="450">
+        31 a 40 anos
+        <br>
+
+        <input type="radio" name="faixa" value="675">
+        41 a 50 anos
+        <br>
+
+        <input type="radio" name="faixa" value="1012.5">
+        51 a 65 anos
+        <br>
+
+        <input type="radio" name="faixa" value="1518.75">
+        66 anos ou mais
+        <br><br>
+
+        <input type="checkbox" id="doenca">
+        Possui doença prévia?
+        <br><br>
+
+        <button type="button" onclick="calcular()">Calcular</button>
+    </form>
+
+    <p id="resultado"></p>
+
+    <script>
+        function calcular() {
+            let nome = document.getElementById("nome").value;
+            let faixa = document.querySelector(
+                'input[name="faixa"]:checked'
+            );
+            let doenca = document.getElementById("doenca").checked;
+
+            if (nome == "" || faixa == null) {
+                alert("Preencha o nome e selecione a faixa etária!");
+                return;
+            }
+
+            let valor = Number(faixa.value);
+
+            if (doenca == true) {
+                valor = valor * 1.30;
+            }
+
+            document.getElementById("resultado").innerHTML =
+                nome + ", o valor do seguro saúde é R$ " +
+                valor.toFixed(2).replace(".", ",");
+        }
+    </script>
+
+</body>
+</html>
